@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0f">
+  <title>SHADOW CLASH REBORN | به‌زودی</title>
+  <meta name="description" content="SHADOW CLASH REBORN؛ نبردی تازه از دل سایه‌ها. به‌زودی منتشر می‌شود.">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+
+    :root {
+      --bg: #090a0f;
+      --panel: rgba(17, 19, 28, .78);
+      --text: #f5f5f7;
+      --muted: #aaaab5;
+      --red: #ff3b4e;
+      --gold: #ffcc70;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: "Vazirmatn", Tahoma, sans-serif;
+      background:
+        radial-gradient(ellipse at 75% 25%, rgba(112, 22, 39, .33), transparent 38%),
+        radial-gradient(ellipse at 15% 85%, rgba(44, 48, 88, .26), transparent 42%),
+        var(--bg);
+    }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .logo {
+      font-size: 14px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      direction: ltr;
+    }
+
+    .soon {
+      color: var(--gold);
+      border: 1px solid rgba(255, 204, 112, .4);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+    }
+
+    main {
+      min-height: 76vh;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 35px;
+      padding: 40px 0 75px;
+    }
+
+    .art {
+      min-height: 490px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        linear-gradient(145deg, rgba(255,59,78,.12), transparent 42%),
+        radial-gradient(ellipse at 50% 55%, #35202b 0, #15141e 42%, #0b0c12 76%);
+      box-shadow: 0 25px 90px rgba(0,0,0,.42);
+    }
+
+    .art::before, .art::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .art::before {
+      width: 240px;
+      height: 240px;
+      background: rgba(255,59,78,.13);
+      box-shadow: 0 0 100px rgba(255,59,78,.3);
+    }
+
+    .art::after {
+      width: 2px;
+      height: 65%;
+      background: linear-gradient(transparent, rgba(255,204,112,.8), transparent);
+      transform: rotate(35deg);
+      box-shadow: 0 0 26px rgba(255,204,112,.5);
+    }
+
+    .art-title {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      direction: ltr;
+      text-shadow: 0 5px 28px #000;
+    }
+
+    .art-title strong {
+      display: block;
+      font-size: clamp(32px, 6vw, 62px);
+      line-height: 1;
+      font-weight: 900;
+      letter-spacing: 3px;
+    }
+
+    .art-title span {
+      display: block;
+      color: var(--gold);
+      font-size: 18px;
+      letter-spacing: 9px;
+      margin-top: 15px;
+    }
+
+    .content .eyebrow {
+      color: var(--red);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      direction: ltr;
+      text-align: right;
+      font-size: clamp(36px, 6vw, 66px);
+      line-height: 1.05;
+      margin: 0 0 20px;
+      letter-spacing: 1px;
+    }
+
+    h1 span { color: var(--red); }
+
+    .description {
+      color: var(--muted);
+      line-height: 2;
+      font-size: 17px;
+      max-width: 520px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 24px 0 30px;
+    }
+
+    .features span {
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      padding: 8px 13px;
+      border-radius: 999px;
+      color: #dddde4;
+      font-size: 13px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--red);
+      color: white;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 12px;
+      font-weight: 800;
+      box-shadow: 0 8px 28px rgba(255,59,78,.22);
+      transition: transform .2s, background .2s;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      background: #ff5363;
+    }
+
+    .note {
+      color: #858590;
+      font-size: 12px;
+      margin-top: 13px;
+    }
+
+    footer {
+      border-top: 1px solid rgba(255,255,255,.09);
+      padding: 20px 0 28px;
+      color: #858590;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 760px) {
+      main { grid-template-columns: 1fr; padding-top: 20px; }
+      .art { min-height: 330px; }
+      h1 { font-size: 42px; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">SCR&nbsp; / &nbsp;OFFICIAL</div>
+      <div class="soon">به‌زودی</div>
+    </header>
+
+    <main>
+      <section class="content">
+        <div class="eyebrow">یک نبرد تازه آغاز می‌شود</div>
+        <h1>SHADOW CLASH<br><span>REBORN</span></h1>
+
+        <p class="description">
+          وقتی سایه‌ها دوباره برمی‌خیزند، فقط یک چیز اهمیت دارد:
+          آماده‌ای وارد میدان شوی؟ ماجراجویی جدیدت به‌زودی آغاز می‌شود.
+        </p>
+
+        <div class="features">
+          <span>⚔️ نبردی تازه</span>
+          <span>🌑 دنیایی رازآلود</span>
+          <span>🔥 ماجراجویی جدید</span>
+        </div>
+
+        <a class="button" href="mailto:YOUR-EMAIL@example.com?subject=SHADOW%20CLASH%20REBORN">
+          خبرم کن
+        </a>
+        <div class="note">برای فعال‌کردن این دکمه، نشانی ایمیلت را در کد جایگزین کن.</div>
+      </section>
+
+      <section class="art" aria-label="طرح گرافیکی بازی">
+        <div class="art-title">
+          <strong>SHADOW<br>CLASH</strong>
+          <span>REBORN</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2026 SHADOW CLASH REBORN</span>
+      <span>اطلاعات بیشتر به‌زودی منتشر می‌شود</span>
+    </footer>
+  </div>
+</body>
+</html>
