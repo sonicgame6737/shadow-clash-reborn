@@ -2,38 +2,35 @@
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090a0f">
-  <title>SHADOW CLASH REBORN | به‌زودی</title>
-  <meta name="description" content="SHADOW CLASH REBORN؛ نبردی تازه از دل سایه‌ها. به‌زودی منتشر می‌شود.">
-
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>شدَو کِلَش: رِبورن</title>
+  <meta name="description" content="وب‌سایت رسمی بازی شدَو کِلَش: رِبورن">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap');
+    * { box-sizing: border-box; }
 
     :root {
       --bg: #090a0f;
-      --panel: rgba(17, 19, 28, .78);
+      --card: #151721;
       --text: #f5f5f7;
-      --muted: #aaaab5;
-      --red: #ff3b4e;
-      --gold: #ffcc70;
+      --muted: #b8b8c2;
+      --red: #ff4054;
+      --gold: #ffce78;
     }
 
-    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
 
     body {
       margin: 0;
-      min-height: 100vh;
       color: var(--text);
-      font-family: "Vazirmatn", Tahoma, sans-serif;
       background:
-        radial-gradient(ellipse at 75% 25%, rgba(112, 22, 39, .33), transparent 38%),
-        radial-gradient(ellipse at 15% 85%, rgba(44, 48, 88, .26), transparent 42%),
+        radial-gradient(ellipse at 75% 10%, #441622 0, transparent 35%),
         var(--bg);
+      font-family: Tahoma, Arial, sans-serif;
+      line-height: 1.8;
     }
 
-    .wrap {
-      width: min(1100px, 92%);
+    .container {
+      width: min(1080px, 92%);
       margin: auto;
     }
 
@@ -41,216 +38,253 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 24px 0;
+      gap: 20px;
+      padding: 22px 0;
     }
 
-    .logo {
-      font-size: 14px;
-      font-weight: 900;
-      letter-spacing: 2px;
+    .brand {
+      color: white;
+      font-weight: bold;
       direction: ltr;
+      letter-spacing: 1px;
     }
 
-    .soon {
-      color: var(--gold);
-      border: 1px solid rgba(255, 204, 112, .4);
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
+    nav { display: flex; gap: 18px; }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
     }
+    nav a:hover { color: var(--gold); }
 
-    main {
-      min-height: 76vh;
+    .hero {
+      min-height: 530px;
       display: grid;
-      grid-template-columns: 1.05fr .95fr;
+      grid-template-columns: 1fr 1fr;
       align-items: center;
       gap: 35px;
-      padding: 40px 0 75px;
+      padding: 35px 0 60px;
     }
 
-    .art {
-      min-height: 490px;
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 28px;
-      position: relative;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      background:
-        linear-gradient(145deg, rgba(255,59,78,.12), transparent 42%),
-        radial-gradient(ellipse at 50% 55%, #35202b 0, #15141e 42%, #0b0c12 76%);
-      box-shadow: 0 25px 90px rgba(0,0,0,.42);
-    }
-
-    .art::before, .art::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(2px);
-    }
-
-    .art::before {
-      width: 240px;
-      height: 240px;
-      background: rgba(255,59,78,.13);
-      box-shadow: 0 0 100px rgba(255,59,78,.3);
-    }
-
-    .art::after {
-      width: 2px;
-      height: 65%;
-      background: linear-gradient(transparent, rgba(255,204,112,.8), transparent);
-      transform: rotate(35deg);
-      box-shadow: 0 0 26px rgba(255,204,112,.5);
-    }
-
-    .art-title {
-      position: relative;
-      z-index: 1;
-      text-align: center;
-      direction: ltr;
-      text-shadow: 0 5px 28px #000;
-    }
-
-    .art-title strong {
-      display: block;
-      font-size: clamp(32px, 6vw, 62px);
-      line-height: 1;
-      font-weight: 900;
-      letter-spacing: 3px;
-    }
-
-    .art-title span {
-      display: block;
-      color: var(--gold);
-      font-size: 18px;
-      letter-spacing: 9px;
-      margin-top: 15px;
-    }
-
-    .content .eyebrow {
-      color: var(--red);
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .label { color: var(--gold); font-weight: bold; }
 
     h1 {
       direction: ltr;
       text-align: right;
-      font-size: clamp(36px, 6vw, 66px);
-      line-height: 1.05;
-      margin: 0 0 20px;
-      letter-spacing: 1px;
+      font-size: clamp(42px, 7vw, 76px);
+      line-height: 1;
+      margin: 15px 0;
     }
 
     h1 span { color: var(--red); }
 
-    .description {
-      color: var(--muted);
-      line-height: 2;
-      font-size: 17px;
-      max-width: 520px;
-    }
-
-    .features {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 24px 0 30px;
-    }
-
-    .features span {
-      border: 1px solid rgba(255,255,255,.12);
-      background: rgba(255,255,255,.04);
-      padding: 8px 13px;
-      border-radius: 999px;
-      color: #dddde4;
-      font-size: 13px;
-    }
+    .intro { color: var(--muted); max-width: 540px; }
 
     .button {
       display: inline-block;
+      margin-top: 16px;
       background: var(--red);
       color: white;
       text-decoration: none;
-      padding: 13px 24px;
-      border-radius: 12px;
-      font-weight: 800;
-      box-shadow: 0 8px 28px rgba(255,59,78,.22);
-      transition: transform .2s, background .2s;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-weight: bold;
     }
 
-    .button:hover {
-      transform: translateY(-2px);
-      background: #ff5363;
+    .button:hover { background: #ff5a6b; }
+
+    .cover {
+      min-height: 390px;
+      border: 1px solid #ffffff20;
+      border-radius: 22px;
+      overflow: hidden;
+      background:
+        linear-gradient(0deg, #090a0f88, transparent),
+        radial-gradient(circle at 50% 45%, #6d2637, #17121c 65%);
+      display: grid;
+      place-items: center;
     }
 
-    .note {
-      color: #858590;
-      font-size: 12px;
-      margin-top: 13px;
+    .cover img {
+      width: 100%;
+      height: 100%;
+      min-height: 390px;
+      object-fit: cover;
+    }
+
+    .cover-placeholder {
+      text-align: center;
+      padding: 25px;
+      direction: ltr;
+      font-size: 30px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    section { padding: 50px 0; }
+
+    h2 { font-size: 28px; margin: 0 0 20px; }
+    .muted { color: var(--muted); }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+    }
+
+    .feature, .signup-box {
+      background: var(--card);
+      border: 1px solid #ffffff12;
+      padding: 20px;
+      border-radius: 15px;
+    }
+
+    .feature h3 { margin-top: 0; color: var(--gold); }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #20212a;
+      border: 1px solid #ffffff18;
+    }
+
+    .signup-box { max-width: 620px; }
+
+    .signup-box input {
+      width: 100%;
+      padding: 13px;
+      margin: 8px 0;
+      border-radius: 9px;
+      border: 1px solid #ffffff25;
+      background: #0d0e14;
+      color: white;
+      font: inherit;
+    }
+
+    .signup-box button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 8px;
+      border: 0;
+      border-radius: 9px;
+      background: #555660;
+      color: #ddd;
+      font: inherit;
+      font-weight: bold;
+      cursor: not-allowed;
     }
 
     footer {
-      border-top: 1px solid rgba(255,255,255,.09);
-      padding: 20px 0 28px;
-      color: #858590;
-      font-size: 12px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
+      border-top: 1px solid #ffffff18;
+      padding: 22px 0;
+      color: var(--muted);
+      font-size: 13px;
     }
 
-    @media (max-width: 760px) {
-      main { grid-template-columns: 1fr; padding-top: 20px; }
-      .art { min-height: 330px; }
-      h1 { font-size: 42px; }
-      footer { flex-direction: column; }
+    @media (max-width: 720px) {
+      header { align-items: flex-start; flex-direction: column; }
+      nav { flex-wrap: wrap; }
+      .hero { grid-template-columns: 1fr; }
+      .cover { min-height: 280px; }
+      .cover img { min-height: 280px; }
+      .features, .gallery { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-
 <body>
-  <div class="wrap">
-    <header>
-      <div class="logo">SCR&nbsp; / &nbsp;OFFICIAL</div>
-      <div class="soon">به‌زودی</div>
-    </header>
 
-    <main>
-      <section class="content">
-        <div class="eyebrow">یک نبرد تازه آغاز می‌شود</div>
+  <header class="container">
+    <div class="brand">SHADOW CLASH: REBORN</div>
+    <nav>
+      <a href="#about">دربارهٔ بازی</a>
+      <a href="#gallery">تصاویر</a>
+      <a href="#signup">ثبت‌نام</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero">
+      <div>
+        <div class="label">یک نبرد تازه از دل سایه‌ها</div>
         <h1>SHADOW CLASH<br><span>REBORN</span></h1>
-
-        <p class="description">
-          وقتی سایه‌ها دوباره برمی‌خیزند، فقط یک چیز اهمیت دارد:
-          آماده‌ای وارد میدان شوی؟ ماجراجویی جدیدت به‌زودی آغاز می‌شود.
+        <p class="intro">
+          ماجراجویی تازه‌ای در راه است. وارد دنیای شدَو کِلَش شو،
+          آمادهٔ نبرد باش و منتظر خبرهای بعدی بازی بمان.
         </p>
+        <a class="button" href="#gallery">دیدن تصاویر بازی</a>
+      </div>
 
-        <div class="features">
-          <span>⚔️ نبردی تازه</span>
-          <span>🌑 دنیایی رازآلود</span>
-          <span>🔥 ماجراجویی جدید</span>
-        </div>
+      <div class="cover">
+        <!-- برای گذاشتن تصویر اصلی، فایل را با نام cover.jpg در پوشهٔ images قرار بده.
+             اگر هنوز تصویر نداری، نوشتهٔ زیر را نگه دار. -->
+        <img src="images/cover.jpg" alt="تصویر اصلی بازی"
+             onerror="this.style.display='none'">
+        <div class="cover-placeholder">SHADOW<br>CLASH: REBORN</div>
+      </div>
+    </div>
+  </main>
 
-        <a class="button" href="mailto:YOUR-EMAIL@example.com?subject=SHADOW%20CLASH%20REBORN">
-          خبرم کن
-        </a>
-        <div class="note">برای فعال‌کردن این دکمه، نشانی ایمیلت را در کد جایگزین کن.</div>
-      </section>
+  <section class="container" id="about">
+    <h2>دربارهٔ بازی</h2>
+    <p class="muted">
+      شدَو کِلَش: رِبورن، بازی جدید ماست. اطلاعات بیشتر دربارهٔ داستان،
+      شخصیت‌ها و زمان انتشار به‌زودی در همین صفحه قرار می‌گیرد.
+    </p>
 
-      <section class="art" aria-label="طرح گرافیکی بازی">
-        <div class="art-title">
-          <strong>SHADOW<br>CLASH</strong>
-          <span>REBORN</span>
-        </div>
-      </section>
-    </main>
+    <div class="features">
+      <div class="feature">
+        <h3>دنیایی تازه</h3>
+        <p class="muted">با محیط‌ها و رازهای جدید روبه‌رو شو.</p>
+      </div>
+      <div class="feature">
+        <h3>نبردهای هیجان‌انگیز</h3>
+        <p class="muted">برای رویارویی‌های پیش رو آماده شو.</p>
+      </div>
+      <div class="feature">
+        <h3>به‌زودی</h3>
+        <p class="muted">خبرهای تازهٔ بازی در همین سایت منتشر می‌شود.</p>
+      </div>
+    </div>
+  </section>
 
-    <footer>
-      <span>© 2026 SHADOW CLASH REBORN</span>
-      <span>اطلاعات بیشتر به‌زودی منتشر می‌شود</span>
-    </footer>
-  </div>
+  <section class="container" id="gallery">
+    <h2>تصاویر بازی</h2>
+    <p class="muted">تصاویر بازی را بعداً در این بخش اضافه کن.</p>
+
+    <div class="gallery">
+      <!-- عکس‌ها را در پوشهٔ images بگذار و نام فایل را در نشانی زیر بنویس. -->
+      <img src="images/screenshot-1.jpg" alt="تصویر شمارهٔ یک بازی">
+      <img src="images/screenshot-2.jpg" alt="تصویر شمارهٔ دو بازی">
+      <img src="images/screenshot-3.jpg" alt="تصویر شمارهٔ سه بازی">
+    </div>
+  </section>
+
+  <section class="container" id="signup">
+    <h2>ثبت‌نام</h2>
+    <div class="signup-box">
+      <p class="muted">
+        ثبت‌نام هنوز فعال نشده است. این فرم فعلاً فقط نمایشی است و اطلاعات را جایی ذخیره نمی‌کند.
+      </p>
+      <form>
+        <input type="text" placeholder="نام شما" disabled>
+        <input type="email" placeholder="نشانی ایمیل شما" disabled>
+        <button type="button" disabled>ثبت‌نام به‌زودی فعال می‌شود</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© ۲۰۲۶ — شدَو کِلَش: رِبورن</div>
+  </footer>
+
 </body>
 </html>
